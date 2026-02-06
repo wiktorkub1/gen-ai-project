@@ -1,0 +1,6 @@
+.env
+data/chroma_db
+data/documents
+
+.idea
+src/__pycache__

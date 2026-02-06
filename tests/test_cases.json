@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Co to jest SQL Injection?",
+    "reference_answer": "SQL Injection to technika ataku polegająca na wstrzykiwaniu złośliwego kodu SQL do zapytań kierowanych do bazy danych. Atak wykorzystuje niewystarczającą walidację danych wejściowych. Ochrona: parametryzowane zapytania, walidacja danych, ORM.",
+    "expected_sources": ["SQL_Injection.md", "A03_2021-Injection.md"]
+  },
+  {
+    "question": "Jak zabezpieczyć się przed XSS?",
+    "reference_answer": "Ochrona przed XSS obejmuje: enkodowanie wyjścia (HTML entities), Content Security Policy (CSP), flagę HttpOnly dla cookies, sanityzację HTML (np. DOMPurify) oraz używanie frameworków z automatycznym escapowaniem.",
+    "expected_sources": ["XSS_Cross_Site_Scripting.md", "A03_2021-Injection.md"]
+  },
+  {
+    "question": "Czym jest CSRF i jak go wykryć?",
+    "reference_answer": "Cross-Site Request Forgery (CSRF) to atak zmuszający zalogowanego użytkownika do wykonania nieświadomie akcji w aplikacji. Wykrycie: brak tokenów CSRF w formularzach, brak atrybutu SameSite w cookies. Ochrona: tokeny CSRF, double submit cookie, weryfikacja Origin/Referer.",
+    "expected_sources": ["CSRF_Cross_Site_Request_Forgery.md", "A01_2021-Broken_Access_Control.md"]
+  },
+  {
+    "question": "Jak bezpiecznie przechowywać hasła?",
+    "reference_answer": "Hasła należy przechowywać jako hashe z użyciem silnych algorytmów (bcrypt, Argon2, scrypt). Każde hasło powinno mieć unikalną sól. Nigdy nie przechowuj haseł w postaci jawnej ani z użyciem MD5/SHA1.",
+    "expected_sources": ["Authentication_Failures.md", "A07_2021-Identification_and_Authentication_Failures.md"]
+  },
+  {
+    "question": "Co to jest Broken Access Control?",
+    "reference_answer": "Broken Access Control to podatność pozwalająca użytkownikom na dostęp do zasobów lub funkcji, do których nie powinni mieć uprawnień. Przykłady: IDOR, eskalacja uprawnień, omijanie kontroli dostępu. Ochrona: zasada najmniejszych uprawnień, weryfikacja po stronie serwera.",
+    "expected_sources": ["A01_2021-Broken_Access_Control.md"]
+  }
+]

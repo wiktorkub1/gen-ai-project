@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "total_questions": 5,
+    "avg_rouge_1": 0.14234979733247757,
+    "avg_rouge_2": 0.05226933027899363,
+    "avg_rouge_l": 0.10215246117172941,
+    "avg_bleu": 0.010200230549696498,
+    "avg_semantic_similarity": 0.8208266089649179,
+    "avg_llm_score": 4.6
+  },
+  "results": [
+    {
+      "question": "Co to jest SQL Injection?",
+      "generated": "SQL Injection to rodzaj ataku, w którym złośliwe dane dostarczane przez użytkownika są wykorzystywane do manipulacji zapytaniami SQL w aplikacji. Aplikacja staje się podatna na atak, gdy dane dostarczane przez użytkownika nie są walidowane, filtrowane ani sanitizowane. Atakujący może wstrzyknąć złośliwe polecenia SQL, które mogą prowadzić do nieautoryzowanego dostępu do danych, ich modyfikacji lub usunięcia.\n\nAby zapobiec SQL Injection, zaleca się:\n\n1. **Walidacja danych po stronie serwera**: Używaj pozytywnej walidacji, aby upewnić się, że dane wejściowe spełniają określone kryteria.\n2. **Użycie zapytań parametryzowanych**: Zamiast dynamicznych zapytań, które mogą być podatne na ataki, stosuj zapytania parametryzowane, które oddzielają dane od poleceń SQL.\n3. **Escapowanie specjalnych znaków**: W przypadku konieczności użycia dynamicznych zapytań, stosuj odpowiednią składnię do escapowania specjalnych znaków dla danego interpretera. Należy jednak pamiętać, że struktury SQL, takie jak nazwy tabel czy kolumn, nie mogą być escapowane, co czyni je niebezpiecznymi, gdy pochodzą od użytkownika.\n\nPrzykład ataku: Aplikacja używa niezweryfikowanych danych do konstrukcji zapytania SQL, co może prowadzić do wstrzyknięcia złośliwego kodu.\n\nŹródła:\n- [OWASP Proactive Controls: Secure Database Access](https://owasp.org/www-project-proactive-controls/v3/en/c3-secure-database)\n- [OWASP ASVS: V5 Input Validation and Encoding](https://owasp.org/www-project-application-security-verification-standard)\n- [OWASP Testing Guide: SQL Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection)\n- [OWASP Cheat Sheet: Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)",
+      "reference": "SQL Injection to technika ataku polegająca na wstrzykiwaniu złośliwego kodu SQL do zapytań kierowanych do bazy danych. Atak wykorzystuje niewystarczającą walidację danych wejściowych. Ochrona: parametryzowane zapytania, walidacja danych, ORM.",
+      "rouge_1": 0.13548387096774195,
+      "rouge_2": 0.03896103896103896,
+      "rouge_l": 0.0967741935483871,
+      "bleu": 0.006461032936782448,
+      "semantic_similarity": 0.8519205839259067,
+      "llm_score": 5.0,
+      "llm_feedback": "Odpowiedź jest doskonała, ponieważ szczegółowo wyjaśnia, czym jest SQL Injection, opisuje mechanizm ataku oraz podaje konkretne metody zapobiegania. Dodatkowo zawiera przykłady i odniesienia do wiarygodnych źródeł, co zwiększa jej wartość edukacyjną.",
+      "sources": [
+        "data\\documents\\A05_2025-Injection.md"
+      ],
+      "response_time": 14.658899545669556
+    },
+    {
+      "question": "Jak zabezpieczyć się przed XSS?",
+      "generated": "Aby zabezpieczyć się przed atakami XSS (Cross-Site Scripting), można zastosować następujące zalecenia:\n\n1. **Użyj bezpiecznego cyklu życia rozwoju oprogramowania**: Współpracuj z profesjonalistami ds. bezpieczeństwa aplikacji (AppSec), aby ocenić i zaprojektować kontrole związane z bezpieczeństwem i prywatnością.\n\n2. **Wykorzystaj wzorce projektowe zabezpieczeń**: Ustanów i korzystaj z biblioteki bezpiecznych wzorców projektowych lub komponentów, które są sprawdzone pod kątem bezpieczeństwa.\n\n3. **Modelowanie zagrożeń**: Przeprowadzaj modelowanie zagrożeń dla krytycznych części aplikacji, takich jak uwierzytelnianie, kontrola dostępu, logika biznesowa i kluczowe przepływy. To pomoże zidentyfikować potencjalne wektory ataku XSS.\n\n4. **Integracja kontroli bezpieczeństwa w historiach użytkowników**: Włącz język i kontrole bezpieczeństwa do historii użytkowników, aby zapewnić, że bezpieczeństwo jest brane pod uwagę na każdym etapie rozwoju.\n\n5. **Walidacja danych wejściowych**: Wprowadź kontrole plausybilności na każdym poziomie aplikacji (od frontend do backend), aby upewnić się, że dane wejściowe są odpowiednio filtrowane i walidowane.\n\n6. **Testy jednostkowe i integracyjne**: Pisz testy jednostkowe i integracyjne, aby zweryfikować, że wszystkie krytyczne przepływy są odporne na model zagrożeń, w tym ataki XSS.\n\n7. **Segregacja warstw**: Segreguj warstwy systemu i sieci w zależności od potrzeb ochrony i narażenia, co może pomóc w ograniczeniu skutków potencjalnych ataków.\n\nPrzykłady zastosowania tych zasad mogą obejmować:\n- Użycie bibliotek do sanitizacji danych wejściowych, takich jak DOMPurify, aby usunąć niebezpieczne skrypty.\n- Implementacja Content Security Policy (CSP), aby ograniczyć, jakie skrypty mogą być wykonywane na stronie.\n\nŹródła:\n- [CWE-80 Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)](https://cwe.mitre.org/data/definitions/80.html)\n- [CWE-83 Improper Neutralization of Script in Attributes in a Web Page](https://cwe.mitre.org/data/definitions/83.html)\n- [Źródło: data\\documents\\A06_2025-Insecure_Design.md]",
+      "reference": "Ochrona przed XSS obejmuje: enkodowanie wyjścia (HTML entities), Content Security Policy (CSP), flagę HttpOnly dla cookies, sanityzację HTML (np. DOMPurify) oraz używanie frameworków z automatycznym escapowaniem.",
+      "rouge_1": 0.07407407407407407,
+      "rouge_2": 0.017191977077363894,
+      "rouge_l": 0.039886039886039885,
+      "bleu": 0.010908786509987507,
+      "semantic_similarity": 0.818818902140268,
+      "llm_score": 4.0,
+      "llm_feedback": "Odpowiedź zawiera wiele istotnych informacji na temat zabezpieczeń przed XSS, takich jak walidacja danych wejściowych, modelowanie zagrożeń i integracja kontroli bezpieczeństwa. Jednak brakuje w niej niektórych kluczowych technik, takich jak enkodowanie wyjścia i implementacja Content Security Policy (CSP), które są powszechnie uznawane za podstawowe metody ochrony przed XSS. Mimo to, odpowiedź jest dobrze zorganizowana i dostarcza wartościowych wskazówek.",
+      "sources": [
+        "data\\documents\\A06_2025-Insecure_Design.md",
+        "data\\documents\\A05_2025-Injection.md"
+      ],
+      "response_time": 19.36346173286438
+    },
+    {
+      "question": "Czym jest CSRF i jak go wykryć?",
+      "generated": "CSRF, czyli Cross-Site Request Forgery, to rodzaj ataku, w którym złośliwy aktor wykorzystuje zaufanie użytkownika do aplikacji internetowej, aby wykonać nieautoryzowane działania w imieniu tego użytkownika. Atak ten polega na tym, że użytkownik jest nakłaniany do wykonania akcji (np. wysłania formularza) na stronie, na której jest zalogowany, bez jego wiedzy.\n\nW kontekście wykrywania CSRF, nie ma bezpośrednich informacji w dostarczonym kontekście. Jednak ogólnie rzecz biorąc, można wykrywać CSRF poprzez:\n\n1. **Analizę kodu źródłowego**: Sprawdzenie, czy aplikacja stosuje tokeny CSRF w formularzach i żądaniach. Tokeny te powinny być unikalne dla sesji użytkownika i weryfikowane przy każdym żądaniu.\n\n2. **Testy penetracyjne**: Przeprowadzanie testów, które symulują ataki CSRF, aby sprawdzić, czy aplikacja jest podatna na takie ataki.\n\n3. **Monitorowanie logów**: Analiza logów serwera w celu wykrycia nietypowych wzorców żądań, które mogą wskazywać na atak CSRF.\n\nZalecenia dotyczące ochrony przed CSRF obejmują:\n\n- Wprowadzenie tokenów CSRF w formularzach i żądaniach AJAX.\n- Weryfikacja pochodzenia żądań (np. poprzez nagłówki Referer).\n- Używanie metod HTTP, które są mniej podatne na CSRF, takich jak POST zamiast GET dla operacji zmieniających stan.\n\nŹródła:\n- [A01:2025 Broken Access Control](data/documents/A01_2025-Broken_Access_Control.md)",
+      "reference": "Cross-Site Request Forgery (CSRF) to atak zmuszający zalogowanego użytkownika do wykonania nieświadomie akcji w aplikacji. Wykrycie: brak tokenów CSRF w formularzach, brak atrybutu SameSite w cookies. Ochrona: tokeny CSRF, double submit cookie, weryfikacja Origin/Referer.",
+      "rouge_1": 0.1923076923076923,
+      "rouge_2": 0.08527131782945736,
+      "rouge_l": 0.14615384615384616,
+      "bleu": 0.009421993397300515,
+      "semantic_similarity": 0.8640069796931852,
+      "llm_score": 4.0,
+      "llm_feedback": "Odpowiedź zawiera większość kluczowych informacji na temat CSRF, w tym definicję ataku, metody wykrywania oraz zalecenia dotyczące ochrony. Jednak mogłaby być bardziej zwięzła i skoncentrowana na najważniejszych aspektach, a także zawierać dodatkowe szczegóły dotyczące specyficznych technik wykrywania, takich jak brak tokenów CSRF czy atrybutu SameSite w cookies.",
+      "sources": [
+        "data\\documents\\A01_2025-Broken_Access_Control.md"
+      ],
+      "response_time": 12.50731110572815
+    },
+    {
+      "question": "Jak bezpiecznie przechowywać hasła?",
+      "generated": "Aby bezpiecznie przechowywać hasła, należy stosować następujące zasady:\n\n1. **Używaj silnych funkcji haszujących**: Hasła powinny być przechowywane przy użyciu silnych, adaptacyjnych i solonych funkcji haszujących, takich jak Argon2, yescrypt, scrypt lub PBKDF2-HMAC-SHA-512. Dla starszych systemów, które używają bcrypt, zaleca się zapoznanie się z poradnikiem OWASP na temat przechowywania haseł.\n\n2. **Zastosuj sól**: Każde hasło powinno być solone, co oznacza, że do każdego hasła dodawany jest unikalny ciąg znaków (sól) przed haszowaniem, aby zwiększyć bezpieczeństwo.\n\n3. **Zastosuj odpowiedni czynnik pracy**: Użyj funkcji haszujących, które pozwalają na dostosowanie czynnika pracy (delay factor), co zwiększa czas potrzebny na obliczenie hasza, utrudniając ataki brute-force.\n\n4. **Weryfikacja haseł**: Podczas tworzenia nowych kont i zmiany haseł, należy weryfikować je przeciwko listom znanych naruszonych danych (np. korzystając z serwisu haveibeenpwned.com).\n\n5. **Polityka długości i złożoności haseł**: Dostosuj politykę długości, złożoności i rotacji haseł do wytycznych NIST 800-63b, które zalecają stosowanie nowoczesnych, opartych na dowodach polityk dotyczących haseł.\n\n6. **Nie wymuszaj rotacji haseł**: Nie zmuszaj użytkowników do rotacji haseł, chyba że podejrzewasz naruszenie bezpieczeństwa. W takim przypadku natychmiast wymuś reset haseł.\n\nŹródła:\n- [OWASP Cheat Sheet: Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)\n- [NIST 800-63b](https://pages.nist.gov/800-63-3/sp800-63b.html#:~:text=5.1.1%20Memorized%20Secrets)",
+      "reference": "Hasła należy przechowywać jako hashe z użyciem silnych algorytmów (bcrypt, Argon2, scrypt). Każde hasło powinno mieć unikalną sól. Nigdy nie przechowuj haseł w postaci jawnej ani z użyciem MD5/SHA1.",
+      "rouge_1": 0.16107382550335572,
+      "rouge_2": 0.05405405405405406,
+      "rouge_l": 0.12080536912751677,
+      "bleu": 0.0069964050980662815,
+      "semantic_similarity": 0.8183184919923047,
+      "llm_score": 5.0,
+      "llm_feedback": "Odpowiedź jest doskonała, zawiera szczegółowe informacje na temat bezpiecznego przechowywania haseł, w tym zalecane algorytmy haszujące, znaczenie soli, polityki dotyczące długości i złożoności haseł oraz praktyki weryfikacji. Dodatkowo, odniesienia do źródeł (OWASP i NIST) zwiększają wiarygodność i użyteczność informacji.",
+      "sources": [
+        "data\\documents\\A04_2025-Cryptographic_Failures.md",
+        "data\\documents\\A07_2025-Authentication_Failures.md"
+      ],
+      "response_time": 18.438556432724
+    },
+    {
+      "question": "Co to jest Broken Access Control?",
+      "generated": "Broken Access Control to kategoria luk w zabezpieczeniach, która polega na niewłaściwym egzekwowaniu polityki dostępu, co skutkuje tym, że użytkownicy mogą działać poza swoimi zamierzonymi uprawnieniami. Takie błędy mogą prowadzić do nieautoryzowanego ujawnienia informacji, modyfikacji lub zniszczenia danych, a także do wykonywania funkcji biznesowych, które wykraczają poza uprawnienia użytkownika.\n\nPrzykłady typowych luk w zakresie Broken Access Control obejmują:\n- Naruszenie zasady najmniejszych uprawnień, gdzie dostęp powinien być przyznawany tylko dla określonych możliwości, ról lub użytkowników, ale jest dostępny dla każdego.\n- Ominięcie kontroli dostępu poprzez modyfikację adresu URL (np. manipulacja parametrami), stanu aplikacji lub strony HTML.\n- Umożliwienie przeglądania lub edytowania konta innego użytkownika poprzez podanie jego unikalnego identyfikatora (niebezpieczne bezpośrednie odniesienia do obiektów).\n- Dostępne API z brakującymi kontrolami dostępu dla operacji POST, PUT i DELETE.\n- Podniesienie uprawnień, czyli działanie jako użytkownik bez zalogowania się lub uzyskanie uprawnień wykraczających poza te, które są oczekiwane od zalogowanego użytkownika (np. dostęp administratora).\n- Manipulacja metadanymi, takimi jak ponowne odtwarzanie lub manipulacja tokenem dostępu JSON Web Token (JWT).\n\nZalecenia dotyczące zapobiegania Broken Access Control obejmują:\n1. Wdrożenie zasady najmniejszych uprawnień, aby ograniczyć dostęp do zasobów tylko do uprawnionych użytkowników.\n2. Regularne testowanie aplikacji pod kątem luk w zabezpieczeniach, w tym przeprowadzanie testów penetracyjnych.\n3. Używanie silnych mechanizmów autoryzacji i uwierzytelniania, aby upewnić się, że tylko uprawnieni użytkownicy mają dostęp do określonych funkcji.\n4. Monitorowanie i audytowanie dostępu do systemów, aby wykrywać nieautoryzowane próby dostępu.\n\nŹródła:\n- [Źródło: data\\documents\\A01_2025-Broken_Access_Control.md]",
+      "reference": "Broken Access Control to podatność pozwalająca użytkownikom na dostęp do zasobów lub funkcji, do których nie powinni mieć uprawnień. Przykłady: IDOR, eskalacja uprawnień, omijanie kontroli dostępu. Ochrona: zasada najmniejszych uprawnień, weryfikacja po stronie serwera.",
+      "rouge_1": 0.1488095238095238,
+      "rouge_2": 0.0658682634730539,
+      "rouge_l": 0.10714285714285715,
+      "bleu": 0.017212934806345743,
+      "semantic_similarity": 0.7510680870729253,
+      "llm_score": 5.0,
+      "llm_feedback": "Odpowiedź jest doskonała, ponieważ szczegółowo wyjaśnia, czym jest Broken Access Control, podaje konkretne przykłady luk oraz zalecenia dotyczące zapobiegania tym problemom. Zawiera wszystkie kluczowe informacje, które są istotne dla zrozumienia tematu.",
+      "sources": [
+        "data\\documents\\A01_2025-Broken_Access_Control.md"
+      ],
+      "response_time": 15.16106367111206
+    }
+  ]
+}
