@@ -59,7 +59,7 @@ python src/main.py
 python src/main.py --evaluate
 ```
 
-### Analysis notebook:
+### Analysis mode:
 ```bash
-jupyter notebook notebooks/
+python src/main.py --analyze
 ```
